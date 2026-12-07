@@ -246,10 +246,82 @@ def hub(locale: str, kind: str) -> str:
     return shell(locale, f"{locale}/{kind}/", title, lead, body)
 
 
+def bidurum_policy_html(locale: str, app: dict) -> str:
+    date = app["policy_date"][locale]
+    if locale == "tr":
+        return f'''<div class="notice"><p><strong>Son güncelleme:</strong> {e(date)} · <strong>Geliştirici / Veri Sorumlusu:</strong> Aşkın Gündüz (STRAMINE) · <strong>İletişim:</strong> <a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+<h2>1. Kapsam ve Genel Bakış</h2>
+<p>Bu Gizlilik Politikası, iOS (App Store) ve Android (Google Play) platformlarında sunulan <strong>Bi Dürüm Usta! - Çiğ Köftecim</strong> oyunu için geçerlidir. Oyun genel kitleye yönelik bir yemek hazırlama ve dükkân simülasyonu oyunudur.</p>
+<h2>2. Hesap Gerekmez ve Yerel Veri Saklama</h2>
+<p>Bi Dürüm Usta! oynamak için hesap açmanız, e-posta, telefon numarası veya ad-soyad paylaşmanız gerekmez. Bölüm ilerlemeniz, yıldızlarınız, oyun içi paranız, dükkân ve gardırop özelleştirmeleriniz ile dil, ses, titreşim ve hareket azaltma ayarlarınız <strong>yalnızca kendi cihazınızda yerel olarak</strong> saklanır. Geliştirici sunucularına kişisel oyuncu profili gönderilmez.</p>
+<h2>3. Reklamlar, Onay Yönetimi ve Üçüncü Taraf Hizmetler</h2>
+<p>Oyunu ücretsiz sunabilmek amacıyla isteğe bağlı ödüllü reklamlar ve sınırlı bölüm arası geçiş reklamları için <strong>Google AdMob</strong>, bölgesel gizlilik onayı (GDPR / AEA, Birleşik Krallık, İsviçre ve ilgili ABD eyaletleri) için <strong>Google User Messaging Platform (UMP)</strong> kullanılır.</p>
+<ul>
+<li>Yalnızca <strong>kişiselleştirilmemiş reklamlar</strong> ve <strong>Genel Kitle (G)</strong> içerik derecelendirmesi talep edilir; reklam amacıyla uygulamalar arası izleme (ATT) yapılmaz.</li>
+<li>Google AdMob ve UMP; reklam sunumu, sıklık sınırı, ölçümleme, dolandırıcılık önleme ve hata tanılama için sınırlı teknik verileri (yaklaşık bölge/IP, cihaz ve işletim sistemi bilgisi, reklam etkileşim ve tanılama verileri) kendi gizlilik politikasına tabi olarak işleyebilir: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</li>
+<li>Uygulanabilir bölgelerde reklam gizlilik tercihlerinizi dilediğiniz zaman oyun içindeki <strong>Ayarlar → Gizlilik → Reklam Gizlilik Seçenekleri</strong> menüsünden güncelleyebilirsiniz.</li>
+</ul>
+<h2>4. Çocukların Gizliliği</h2>
+<p>Bi Dürüm Usta! 13 yaş altındaki (veya ülkenizdeki geçerli dijital rıza yaşının altındaki) çocuklara özel olarak hedeflenmemiştir. Çocuklardan bilerek kişisel veri toplamayız. Reşit olmayan olarak işaretlenen profillere reklam gösterilmez. Ebeveyn veya veliler her türlü soru için <a href="mailto:{CONTACT}">{CONTACT}</a> adresinden bizimle iletişime geçebilir.</p>
+<h2>5. Uygulama İçi Satın Alımlar</h2>
+<p>Oyunda aktif abonelik bulunmaz. İsteğe bağlı tek seferlik uygulama içi satın alım (ör. Reklamsız Paket) sunulması halinde tüm ödeme işlemleri doğrudan Apple App Store veya Google Play Faturalandırma altyapısı üzerinden gerçekleştirilir; geliştirici kart veya ödeme bilgilerinize erişmez.</p>
+<h2>6. Veri Saklama, Silme ve Haklarınız (KVKK / GDPR / CCPA)</h2>
+<p>Oyun ilerlemeniz yalnızca cihazınızda tutulduğundan, uygulamayı cihazınızdan kaldırdığınızda (veya uygulama verilerini temizlediğinizde) yerel verileriniz kalıcı olarak silinir. Geliştirici sunucularında saklanan bir hesabınız yoktur. KVKK, GDPR veya CCPA kapsamındaki her türlü bilgi talebi ve gizlilik sorusu için <a href="mailto:{CONTACT}?subject=Bi%20Durum%20Usta%20Gizlilik">{CONTACT}</a> adresine yazabilirsiniz; talepler en geç 30 gün içinde yanıtlanır.</p>
+<h2>7. Politika Değişiklikleri</h2>
+<p>Bu politika gerektiğinde güncellenebilir; güncel sürüm ve yürürlük tarihi her zaman bu sayfada yayımlanır.</p>'''
+    return f'''<div class="notice"><p><strong>Last updated:</strong> {e(date)} · <strong>Developer / Data Controller:</strong> Askin Gunduz (STRAMINE) · <strong>Contact:</strong> <a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+<h2>1. Scope &amp; Overview</h2>
+<p>This Privacy Policy applies to <strong>Bi Dürüm Usta! - Çiğ Köftecim</strong> on iOS (Apple App Store) and Android (Google Play). Bi Dürüm Usta! is a general-audience Turkish street-food cooking and shop simulation game.</p>
+<h2>2. No Account Required &amp; Local Storage</h2>
+<p>No account registration, email address, phone number, or personal profile is required to play. Your campaign progress, stars, in-game currency, wardrobe and shop customizations, and language, audio, haptics, and reduced-motion preferences are stored <strong>locally on your device only</strong>. We do not maintain developer servers storing personal player accounts.</p>
+<h2>3. Advertising, Consent &amp; Third-Party SDKs</h2>
+<p>To keep the game free to play, we use <strong>Google AdMob</strong> for optional rewarded ads and limited between-level interstitial ads, and <strong>Google User Messaging Platform (UMP)</strong> for regional privacy consent (EEA, UK, Switzerland, and applicable US states).</p>
+<ul>
+<li>Only <strong>non-personalized ads</strong> with a <strong>General Audience (G)</strong> maximum ad content rating are requested; the game does not request cross-app tracking (ATT).</li>
+<li>Google AdMob and UMP may process limited technical data required to deliver, cap, measure, prevent fraud on, and diagnose ads (such as IP address for coarse region/consent, device and OS information, ad interaction events, and diagnostics) under <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+<li>Where applicable, you can review or update your ad consent choices at any time inside the game via <strong>Settings → Privacy → Ad Privacy Options</strong>.</li>
+</ul>
+<h2>4. Children's Privacy</h2>
+<p>Bi Dürüm Usta! is a general-audience game and is not directed to children under 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children. Any profile marked as a minor remains ad-free. Parents or guardians with questions may contact <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+<h2>5. In-App Purchases</h2>
+<p>There are no active subscriptions in the game. If an optional one-time purchase (such as Remove Ads) is offered, payment processing is handled exclusively by Apple App Store or Google Play Billing; the developer never receives or stores payment card details.</p>
+<h2>6. Data Retention, Deletion &amp; Privacy Rights (GDPR / KVKK / CCPA)</h2>
+<p>Because game progress is stored solely on your device, uninstalling the app (or clearing app storage) permanently deletes all local game data. There is no server-side player account to delete. For any inquiry under GDPR, KVKK, or CCPA, contact <a href="mailto:{CONTACT}?subject=Bi%20Durum%20Usta%20Privacy">{CONTACT}</a> and we will respond within 30 days.</p>
+<h2>7. Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time. The current version and effective date are always published on this page.</p>'''
+
+
+def bidurum_support_html(locale: str) -> str:
+    if locale == "tr":
+        return f'''<div class="notice"><p><strong>Bi Dürüm Usta!</strong> ile ilgili teknik destek, geri bildirim veya gizlilik talepleri için <a href="mailto:{CONTACT}?subject=Bi%20Durum%20Usta%20Destek">{CONTACT}</a> adresine yazabilirsiniz.</p></div>
+<h2>Sık Sorulan Sorular</h2>
+<ul>
+<li><strong>Kayıtlarım nerede saklanıyor?</strong> Tüm bölüm ilerlemeniz, paranız ve dükkân özelleştirmeleriniz cihazınızda yerel olarak saklanır; hesap gerekmez.</li>
+<li><strong>Ses veya titreşimi nasıl kapatırım?</strong> Ana ekrandaki Ayarlar (dişli) simgesinden Müzik, Ses Efektleri, Titreşim ve Hareketi Azalt seçeneklerini anında açıp kapatabilirsiniz.</li>
+<li><strong>Reklam gizlilik tercihlerimi nasıl değiştiririm?</strong> Ayarlar → Gizlilik ekranından geçerli bölgelerde Reklam Gizlilik Seçenekleri menüsünü açabilirsiniz.</li>
+<li><strong>Hata bildirimi yaparken ne paylaşmalıyım?</strong> Cihaz modeli, iOS/Android sürümü ve sorunun yaşandığı bölüm numarası yeterlidir; lütfen parola veya ödeme bilgisi göndermeyin.</li>
+</ul>'''
+    return f'''<div class="notice"><p>For technical support, feedback, or privacy inquiries regarding <strong>Bi Dürüm Usta!</strong>, email <a href="mailto:{CONTACT}?subject=Bi%20Durum%20Usta%20Support">{CONTACT}</a>.</p></div>
+<h2>Frequently Asked Questions</h2>
+<ul>
+<li><strong>Where is my game progress saved?</strong> All campaign progress, in-game currency, and shop/wardrobe items are stored locally on your device; no account is required.</li>
+<li><strong>How do I turn off audio or haptics?</strong> Open Settings (gear icon) from the Home screen to toggle Music, Sound Effects, Vibration, and Reduce Motion.</li>
+<li><strong>How do I manage ad privacy preferences?</strong> Open Settings → Privacy inside the game to access Ad Privacy Options where applicable.</li>
+<li><strong>What helps when reporting a bug?</strong> Include your device model, iOS/Android version, and the level number; never share passwords or payment details.</li>
+</ul>'''
+
+
 def app_info(locale: str, app: dict, kind: str) -> str:
     t = T[locale]
     privacy = kind == "privacy"
     title = f"{app['short_name']} — {t[kind]}"
+    if app["slug"] == "bi-durum-usta":
+        lead = ("Complete privacy policy for Bi Dürüm Usta! on iOS and Android." if locale == "en" else "iOS ve Android için Bi Dürüm Usta! resmî gizlilik politikası.") if privacy else ("Official help, FAQ and contact information for Bi Dürüm Usta!." if locale == "en" else "Bi Dürüm Usta! resmî destek, sık sorulan sorular ve iletişim bilgileri.")
+        main_html = bidurum_policy_html(locale, app) if privacy else bidurum_support_html(locale)
+        other_kind = "support" if privacy else "privacy"
+        content = f'''<section class="section-tight container plain-content"><p class="breadcrumbs"><a href="{e(path(locale,kind+'/'))}">{e(t[kind])}</a> / <span>{e(app['short_name'])}</span></p>{main_html}<h2>{'Related links' if locale=='en' else 'İlgili bağlantılar'}</h2><ul><li><a href="{e(path(locale,f'{other_kind}/{app["slug"]}/'))}">{e(t[other_kind])}</a></li><li><a href="{e(path(locale,f'apps/{app["slug"]}/'))}">{e(app['short_name'])}</a></li><li><a href="{e(app['app_store'])}">{e(t['app_store'])}</a></li></ul></section>'''
+        body = page_hero(locale, "Official policy" if privacy and locale == "en" else "Resmî politika" if privacy else "Support" if locale == "en" else "Destek", title, lead) + content
+        return shell(locale, f"{locale}/{kind}/{app['slug']}/", title, lead, body)
     lead = t["privacy_note"] if privacy else t["support_note"]
     original = target(app, f"{kind}_original", locale)
     date = app["policy_date"][locale]
