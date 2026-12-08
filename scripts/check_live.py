@@ -67,7 +67,7 @@ def main() -> None:
                 errors.append(f"{url}: incomplete page metadata")
             item.update({"lang": page.lang, "canonical": page.canonical, "h1_count": page.h1, "hreflang": sorted(page.alternates)})
         results.append(item)
-    for suffix in ("/robots.txt", "/assets/site.css", "/assets/stramine-og.png", "/tr/privacy/wallpair/", "/tr/privacy/bi-durum-usta/", "/tr/support/wallpair/", "/tr/support/bi-durum-usta/"):
+    for suffix in ("/robots.txt", "/assets/site.css", "/assets/stramine-og.png", "/tr/privacy/wallpair/", "/tr/privacy/bi-durum-usta/", "/tr/privacy/tuckfold/", "/tr/support/wallpair/", "/tr/support/bi-durum-usta/", "/tr/support/tuckfold/"):
         response = get(SITE + suffix)
         if response["status"] != 200:
             errors.append(f"{suffix}: HTTP {response['status']}")

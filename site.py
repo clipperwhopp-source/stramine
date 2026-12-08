@@ -30,7 +30,7 @@ T = {
         "tagline": "Made to be felt.",
         "hero": "Small ideas.<br><em>Lasting feeling.</em>",
         "hero_lead": "STRAMINE is an independent home for purposeful apps and playful games — crafted with care, built for real life.",
-        "hero_aside": "Two published iOS experiences. One place to find their stories, official links, support and privacy information.",
+        "hero_aside": "Three independent apps and games. One place to find their stories, official links, support and privacy information.",
         "explore": "Explore the work",
         "about": "Meet the studio",
         "work": "Selected work",
@@ -54,6 +54,7 @@ T = {
         "footer": "Independent apps and games, made with care.",
         "no_android": "No public Google Play listing could be verified in Türkiye on 24 November 2026, so no download button is shown.",
         "policy_date": "Policy last updated",
+        "coming_soon": "Coming soon to App Store & Google Play",
         "seller": "App Store seller",
     },
     "tr": {
@@ -62,7 +63,7 @@ T = {
         "tagline": "Hissettirmek için üretildi.",
         "hero": "Küçük fikirler.<br><em>Kalıcı hisler.</em>",
         "hero_lead": "STRAMINE, özenle tasarlanmış uygulamaların ve oyunların bağımsız evi. Her ürünün gerçek hayatta bir karşılığı var.",
-        "hero_aside": "Yayındaki iki iOS deneyimi; hikâyeleri, resmî bağlantıları, destek ve gizlilik bilgileri tek yerde.",
+        "hero_aside": "Üç bağımsız uygulama ve oyun; hikâyeleri, resmî bağlantıları, destek ve gizlilik bilgileri tek yerde.",
         "explore": "Ürünleri keşfet",
         "about": "Stüdyoyu tanı",
         "work": "Seçili işler",
@@ -86,6 +87,7 @@ T = {
         "footer": "Özenle hazırlanmış bağımsız uygulamalar ve oyunlar.",
         "no_android": "24 Kasım 2026'da Türkiye için herkese açık Google Play kaydı doğrulanamadığından indirme düğmesi gösterilmiyor.",
         "policy_date": "Politika son güncelleme",
+        "coming_soon": "App Store ve Google Play'de yakında",
         "seller": "App Store satıcısı",
     },
 }
@@ -183,8 +185,13 @@ def product_card(app: dict, locale: str, number: int) -> str:
 def home(locale: str, root: bool = False) -> str:
     t = T[locale]
     cards = "".join(product_card(app, locale, i) for i, app in enumerate(APPS, 1))
-    quick = "".join(f'<div class="featured-link-row"><div><strong>{e(app["short_name"])}</strong><span>iPhone &amp; iPad · {e(t["ios"])} · {e(t["android"])}</span></div><div class="featured-row-actions"><a href="{e(path(locale,f"apps/{app["slug"]}/"))}">{e(t["view"])}</a><a href="{e(app["app_store"])}" target="_blank" rel="noopener noreferrer">App Store ↗</a><a href="{e(path(locale,f"support/{app["slug"]}/"))}">{e(t["support"])}</a><a href="{e(path(locale,f"privacy/{app["slug"]}/"))}">{e(t["privacy"])}</a></div></div>' for app in APPS)
-    body = f'''<section class="hero"><div class="container"><div class="hero-grid"><div>{eyebrow('Independent app & game studio' if locale == 'en' else 'Bağımsız uygulama ve oyun stüdyosu')}<h1>{t['hero']}</h1><p class="lead">{e(t['hero_lead'])}</p><div class="button-row">{button(t['explore'],path(locale,'apps/'))}{button(t['about'],path(locale,'about/'),True)}</div></div><aside class="hero-aside"><p class="meta">01 — 02 / STRAMINE</p><p>{e(t['hero_aside'])}</p></aside></div><div class="hero-index"><span>STRAMINE / 2026</span><span>{e(t['tagline'])}</span></div></div></section>
+    quick_rows = []
+    for app in APPS:
+        status_str = f'iPhone &amp; iPad · {e(t["ios"])} · {e(t["android"])}' if app.get("app_store") else f'iOS &amp; Android · {e(t["coming_soon"])}'
+        store_a = f'<a href="{e(app["app_store"])}" target="_blank" rel="noopener noreferrer">App Store ↗</a>' if app.get("app_store") else ""
+        quick_rows.append(f'<div class="featured-link-row"><div><strong>{e(app["short_name"])}</strong><span>{status_str}</span></div><div class="featured-row-actions"><a href="{e(path(locale,f"apps/{app["slug"]}/"))}">{e(t["view"])}</a>{store_a}<a href="{e(path(locale,f"support/{app["slug"]}/"))}">{e(t["support"])}</a><a href="{e(path(locale,f"privacy/{app["slug"]}/"))}">{e(t["privacy"])}</a></div></div>')
+    quick = "".join(quick_rows)
+    body = f'''<section class="hero"><div class="container"><div class="hero-grid"><div>{eyebrow('Independent app & game studio' if locale == 'en' else 'Bağımsız uygulama ve oyun stüdyosu')}<h1>{t['hero']}</h1><p class="lead">{e(t['hero_lead'])}</p><div class="button-row">{button(t['explore'],path(locale,'apps/'))}{button(t['about'],path(locale,'about/'),True)}</div></div><aside class="hero-aside"><p class="meta">01 — 0{len(APPS)} / STRAMINE</p><p>{e(t['hero_aside'])}</p></aside></div><div class="hero-index"><span>STRAMINE / 2026</span><span>{e(t['tagline'])}</span></div></div></section>
 <section class="section-tight"><div class="container intro-line"><p class="meta">{'The studio' if locale == 'en' else 'Stüdyo'}</p><p>{e(t['approach_body'])}</p></div></section>
 <section class="section container" id="work"><div class="section-head"><div>{eyebrow('Our work' if locale == 'en' else 'İşlerimiz')}<h2>{e(t['work'])}</h2></div><p>{e(t['work_sub'])}</p></div><div class="grid-2">{cards}</div><div class="featured-links">{quick}</div><p style="margin-top:2rem"><a class="text-link" href="{e(path(locale,'apps/'))}">{e(t['see_all'])}</a></p></section>
 <section class="statement"><div class="container">{eyebrow('A point of view' if locale == 'en' else 'Bir bakış açısı')}<h2>{e(t['approach'])}</h2><p>{e(t['approach_body'])}</p><p style="margin-top:2rem"><a class="text-link" href="{e(path(locale,'about/'))}">{e(t['about'])}</a></p></div></section>'''
@@ -214,14 +221,22 @@ def product(locale: str, app: dict) -> str:
     items = "".join(f'<figure><img src="{e(asset(s))}" alt="{e(app["short_name"])} — {"official App Store screenshot" if locale == "en" else "resmî App Store ekran görüntüsü"} {i}" loading="lazy" width="600" height="1200"><figcaption>{e(app["short_name"])} / 0{i}</figcaption></figure>' for i, s in enumerate(shots, 1))
     features = "".join(f'<article class="feature"><p class="meta">0{i} / {e(t["features"])}</p><h3>{e(feature)}</h3></article>' for i, feature in enumerate(c["features"], 1))
     other = next(x for x in APPS if x["slug"] != slug)
-    detail_class = "bidurum" if slug == "bi-durum-usta" else "wallpair"
+    detail_class = "bidurum" if slug == "bi-durum-usta" else ("tuckfold" if slug == "tuckfold" else "wallpair")
     genre = f'<p class="genre-line">{e(app["genre"][locale])}</p>' if app.get("genre") else ""
-    body = f'''<section class="container detail-hero"><div><p class="breadcrumbs"><a href="{e(path(locale,'apps/'))}">{e(t['nav'][0][0])}</a> / <span>{e(app['short_name'])}</span></p>{app_icon(app)}{eyebrow(c['eyebrow'])}<h1>{e(c['headline'])}</h1><p class="lead">{e(c['summary'])}</p>{genre}<div class="button-row">{button(t['app_store'],app['app_store'],external=True)}{button(t['support'],path(locale,f'support/{slug}/'),True)}</div><div class="availability"><span class="status-chip available">iPhone & iPad · {e(t['ios'])}</span><span class="status-chip">{e(t['android'])}</span></div></div><div class="detail-stage {detail_class}"><img src="{e(asset(shots[0]))}" alt="{e(app['short_name'])} — {'official game screenshot' if locale == 'en' else 'resmî oyun ekran görüntüsü'}" width="600" height="1200"></div></section>
+    primary_cta = button(t['app_store'], app['app_store'], external=True) if app.get("app_store") else button(t['privacy'], path(locale, f'privacy/{slug}/'))
+    avail_html = (
+        f'<span class="status-chip available">iPhone &amp; iPad · {e(t["ios"])}</span><span class="status-chip">{e(t["android"])}</span>'
+        if app.get("app_store")
+        else f'<span class="status-chip available">iOS &amp; Android · {e(t["coming_soon"])}</span>'
+    )
+    body = f'''<section class="container detail-hero"><div><p class="breadcrumbs"><a href="{e(path(locale,'apps/'))}">{e(t['nav'][0][0])}</a> / <span>{e(app['short_name'])}</span></p>{app_icon(app)}{eyebrow(c['eyebrow'])}<h1>{e(c['headline'])}</h1><p class="lead">{e(c['summary'])}</p>{genre}<div class="button-row">{primary_cta}{button(t['support'],path(locale,f'support/{slug}/'),True)}</div><div class="availability">{avail_html}</div></div><div class="detail-stage {detail_class}"><img src="{e(asset(shots[0]))}" alt="{e(app['short_name'])} — {'official game screenshot' if locale == 'en' else 'resmî oyun ekran görüntüsü'}" width="600" height="1200"></div></section>
 <section class="section-tight container"><div class="section-head"><div>{eyebrow('Made for the moment' if locale == 'en' else 'An için tasarlandı')}<h2>{e(t['features'])}</h2></div><p>{e(c['summary'])}</p></div><div class="grid-3">{features}</div></section>
-<section class="section container"><div class="section-head"><div>{eyebrow('Real screens' if locale == 'en' else 'Gerçek ekranlar')}<h2>{e(t['screens'])}</h2></div><p>{'Captured from the published App Store materials.' if locale == 'en' else 'Yayımlanmış App Store görsellerinden alınmıştır.'}</p></div><div class="gallery {'gallery-4' if len(shots)>3 else ''}">{items}</div></section>
-<section class="section-tight container"><div class="section-head"><div>{eyebrow('Know where you stand' if locale == 'en' else 'Bilgi ve destek')}<h2>{e(t['legal'])}</h2></div><p>{e(t['no_android'])}</p></div><div class="legal-links"><article class="info-card"><p class="meta">{e(t['privacy'])}</p><h3>{e(app['short_name'])}</h3><p>{e(t['privacy_note'])}</p><a class="text-link" href="{e(path(locale,f'privacy/{slug}/'))}">{e(t['privacy'])}</a></article><article class="info-card"><p class="meta">{e(t['support'])}</p><h3>{e(app['short_name'])}</h3><p>{e(t['support_note'])}</p><a class="text-link" href="{e(path(locale,f'support/{slug}/'))}">{e(t['support'])}</a></article></div><p class="muted" style="margin-top:1.7rem">{e(t['seller'])}: {e(app['store_seller'])}. STRAMINE {'is the studio brand, not a separately verified legal entity.' if locale == 'en' else 'stüdyo markasıdır; ayrı bir tüzel kişilik olarak doğrulanmamıştır.'}</p></section>
+<section class="section container"><div class="section-head"><div>{eyebrow('Real screens' if locale == 'en' else 'Gerçek ekranlar')}<h2>{e(t['screens'])}</h2></div><p>{'Captured from the app.' if locale == 'en' else 'Uygulamadan alınmış gerçek ekran görüntüleri.'}</p></div><div class="gallery {'gallery-4' if len(shots)>3 else ''}">{items}</div></section>
+<section class="section-tight container"><div class="section-head"><div>{eyebrow('Know where you stand' if locale == 'en' else 'Bilgi ve destek')}<h2>{e(t['legal'])}</h2></div><p>{e(t['coming_soon'] if not app.get('app_store') else t['no_android'])}</p></div><div class="legal-links"><article class="info-card"><p class="meta">{e(t['privacy'])}</p><h3>{e(app['short_name'])}</h3><p>{e(t['privacy_note'])}</p><a class="text-link" href="{e(path(locale,f'privacy/{slug}/'))}">{e(t['privacy'])}</a></article><article class="info-card"><p class="meta">{e(t['support'])}</p><h3>{e(app['short_name'])}</h3><p>{e(t['support_note'])}</p><a class="text-link" href="{e(path(locale,f'support/{slug}/'))}">{e(t['support'])}</a></article></div><p class="muted" style="margin-top:1.7rem">{e(t['seller'])}: {e(app['store_seller'])}. STRAMINE {'is the studio brand, not a separately verified legal entity.' if locale == 'en' else 'stüdyo markasıdır; ayrı bir tüzel kişilik olarak doğrulanmamıştır.'}</p></section>
 <section class="statement"><div class="container">{eyebrow(t['related'])}<h2>{e(other['copy'][locale]['headline'])}</h2><p>{e(other['copy'][locale]['summary'])}</p><p style="margin-top:2rem"><a class="text-link" href="{e(path(locale,f'apps/{other["slug"]}/'))}">{e(t['view'])}</a></p></div></section>'''
-    schema = {"@context": "https://schema.org", "@type": app["type"], "name": app["name"], "description": c["summary"], "url": url(locale, f"apps/{slug}/"), "image": SITE_URL + "/assets/" + quote(shots[0]), "operatingSystem": "iOS, iPadOS", "applicationCategory": app["category"], "sameAs": app["app_store"], "publisher": {"@type": "Person", "name": app["store_seller"]}}
+    schema = {"@context": "https://schema.org", "@type": app["type"], "name": app["name"], "description": c["summary"], "url": url(locale, f"apps/{slug}/"), "image": SITE_URL + "/assets/" + quote(shots[0]), "operatingSystem": "iOS, iPadOS, Android" if slug == "tuckfold" else "iOS, iPadOS", "applicationCategory": app["category"], "publisher": {"@type": "Person", "name": app["store_seller"]}}
+    if app.get("app_store"):
+        schema["sameAs"] = app["app_store"]
     seo = app["seo"][locale]
     return shell(locale, f"{locale}/apps/{slug}/", seo["title"], seo["description"], body, schema=schema)
 
@@ -230,7 +245,7 @@ def about(locale: str) -> str:
     title = "A studio for things that matter" if locale == "en" else "Önemli hisler için bir stüdyo"
     lead = "STRAMINE is a public-facing independent studio identity for apps and games." if locale == "en" else "STRAMINE, uygulama ve oyunların bağımsız stüdyo kimliğidir."
     body = page_hero(locale, "The studio" if locale == "en" else "Stüdyo", title, lead)
-    body += f'''<section class="section-tight container plain-content"><h2>{'A clear purpose in every product' if locale == 'en' else 'Her üründe açık bir amaç'}</h2><p>{'WallPair is built around private sharing between two people. Bi Dürüm Usta! turns familiar street-food preparation into a colorful, hands-on game. These products differ in mood and function, but both are presented here with their real capabilities, store links and app-specific support.' if locale == 'en' else 'WallPair iki kişi arasındaki özel paylaşıma odaklanır. Bi Dürüm Usta! tanıdık sokak lezzetlerini renkli ve dokunarak oynanan bir oyuna dönüştürür. Bu ürünler farklı hisler sunar; ikisi de burada gerçek özellikleri, mağaza bağlantıları ve uygulamaya özel destek bilgileriyle yer alır.'}</p><div class="notice"><p>{'STRAMINE is a studio brand. Store seller and data-controller identities are given in each app’s own listing and legal policy; this site does not claim a separate incorporated company.' if locale == 'en' else 'STRAMINE bir stüdyo markasıdır. Mağaza satıcısı ve veri sorumlusu kimlikleri her uygulamanın kendi mağaza kaydı ve yasal politikasında belirtilir; bu site ayrı bir şirket kurulduğunu iddia etmez.'}</p></div>{button(T[locale]['explore'],path(locale,'apps/'))}</section>'''
+    body += f'''<section class="section-tight container plain-content"><h2>{'A clear purpose in every product' if locale == 'en' else 'Her üründe açık bir amaç'}</h2><p>{'WallPair is built around private sharing between two people. Bi Dürüm Usta! turns familiar street-food preparation into a colorful, hands-on game. Tuckfold brings tactile origami paper folding into 300 calm logic sheets. These products differ in mood and function, and each is presented here with its real capabilities, official links and app-specific support.' if locale == 'en' else 'WallPair iki kişi arasındaki özel paylaşıma odaklanır. Bi Dürüm Usta! tanıdık sokak lezzetlerini renkli ve dokunarak oynanan bir oyuna dönüştürür. Tuckfold ise dokunsal origami kağıt katlamayı 300 sakin mantık bulmacasıyla buluşturur. Her ürün burada gerçek özellikleri, resmî bağlantıları ve uygulamaya özel destek bilgileriyle yer alır.'}</p><div class="notice"><p>{'STRAMINE is a studio brand. Store seller and data-controller identities are given in each app’s own listing and legal policy; this site does not claim a separate incorporated company.' if locale == 'en' else 'STRAMINE bir stüdyo markasıdır. Mağaza satıcısı ve veri sorumlusu kimlikleri her uygulamanın kendi mağaza kaydı ve yasal politikasında belirtilir; bu site ayrı bir şirket kurulduğunu iddia etmez.'}</p></div>{button(T[locale]['explore'],path(locale,'apps/'))}</section>'''
     return shell(locale, f"{locale}/about/", title, lead, body)
 
 
@@ -311,15 +326,90 @@ def bidurum_support_html(locale: str) -> str:
 </ul>'''
 
 
+def tuckfold_policy_html(locale: str, app: dict) -> str:
+    date = app["policy_date"][locale]
+    if locale == "tr":
+        return f'''<div class="notice"><p><strong>Son güncelleme:</strong> {e(date)} · <strong>Geliştirici / Veri Sorumlusu:</strong> Aşkın Gündüz (STRAMINE) · <strong>Paket Kimliği:</strong> <code>com.stramine.tuckfold</code> · <strong>İletişim:</strong> <a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+<h2>1. Kapsam ve Genel Bakış</h2>
+<p>Bu Gizlilik Politikası, iOS (Apple App Store) ve Android (Google Play) platformlarında sunulan <strong>Tuckfold: Kağıt Katlama Oyunu</strong> (<code>Tuckfold: Paper Fold Puzzle</code>) için geçerlidir. Tuckfold genel kitleye yönelik, %100 internetsiz çalışabilen bir origami mantık bulmaca oyunudur.</p>
+<h2>2. Hesap Gerekmez ve Yerel Veri Saklama</h2>
+<p>Tuckfold oynamak için hesap açmanız, e-posta, telefon numarası, ad-soyad veya konum paylaşmanız gerekmez. Bölüm ilerlemeniz, yıldızlarınız, Günlük Bulmaca seriniz, günlük ipucu sayacınız, seçtiğiniz tema, ses ve titreşim ayarlarınız <strong>yalnızca kendi cihazınızda yerel olarak</strong> saklanır. Kişisel oyuncu profili barındıran bir geliştirici sunucusu kullanılmaz.</p>
+<h2>3. Reklamlar, Onay Yönetimi (ATT / UMP) ve Üçüncü Taraf Hizmetler</h2>
+<p>Oyunu ücretsiz sunabilmek amacıyla sınırlı bölüm arası geçiş reklamları ve günlük 3 ücretsiz ipucu bittikten sonra isteğe bağlı ödüllü ipucu reklamları için <strong>Google AdMob</strong>, bölgesel gizlilik onayı (GDPR / AEA, Birleşik Krallık, İsviçre ve ilgili ABD eyaletleri) için <strong>Google User Messaging Platform (UMP)</strong> kullanılır.</p>
+<ul>
+<li>iOS cihazlarda reklam kişiselleştirme ve izleme izni yalnızca Apple <strong>App Tracking Transparency (ATT)</strong> onayınız doğrultusunda işlenir; izni reddederseniz kişisel reklam tanımlayıcısı (IDFA) kullanılmaz.</li>
+<li>Google AdMob ve UMP; reklam sunumu, sıklık sınırı, ölçümleme, dolandırıcılık önleme ve hata tanılama için sınırlı teknik verileri (yaklaşık bölge/IP, cihaz ve işletim sistemi bilgisi, reklam tanımlayıcıları, reklam etkileşim ve tanılama verileri) kendi gizlilik politikasına tabi olarak işleyebilir: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</li>
+<li>Uygulanabilir bölgelerde reklam gizlilik tercihlerinizi dilediğiniz zaman oyun içindeki <strong>Ayarlar → Ad Privacy Options</strong> üzerinden veya cihaz gizlilik ayarlarınızdan güncelleyebilirsiniz.</li>
+</ul>
+<h2>4. İnternetsiz (Offline) Çalışma</h2>
+<p>300 seviye ve Günlük Bulmaca tamamen internetsiz oynanabilir. Cihazınız çevrimdışıyken reklam ağı isteği tamamlanmaz ve oyun kesintisiz devam eder.</p>
+<h2>5. Çocukların Gizliliği</h2>
+<p>Tuckfold 13 yaş altındaki (veya ülkenizdeki geçerli dijital rıza yaşının altındaki) çocuklara özel olarak hedeflenmemiştir. Çocuklardan bilerek kişisel veri toplamayız. Ebeveyn veya veliler her türlü soru için <a href="mailto:{CONTACT}">{CONTACT}</a> adresinden bizimle iletişime geçebilir.</p>
+<h2>6. Veri Silme ve Haklarınız (KVKK / GDPR / CCPA)</h2>
+<p>Oyun ilerlemeniz yalnızca cihazınızda saklandığından, uygulamayı cihazınızdan kaldırdığınızda (veya uygulama verilerini temizlediğinizde) tüm yerel veriler kalıcı olarak silinir. KVKK, GDPR veya CCPA kapsamındaki her türlü bilgi talebi ve gizlilik sorusu için <a href="mailto:{CONTACT}?subject=Tuckfold%20Gizlilik">{CONTACT}</a> adresine yazabilirsiniz; talepler en geç 30 gün içinde yanıtlanır.</p>
+<h2>7. Politika Değişiklikleri</h2>
+<p>Bu politika gerektiğinde güncellenebilir; güncel sürüm ve yürürlük tarihi her zaman bu sayfada yayımlanır.</p>'''
+    return f'''<div class="notice"><p><strong>Last updated:</strong> {e(date)} · <strong>Developer / Data Controller:</strong> Askin Gunduz (STRAMINE) · <strong>Bundle / App ID:</strong> <code>com.stramine.tuckfold</code> · <strong>Contact:</strong> <a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+<h2>1. Scope &amp; Overview</h2>
+<p>This Privacy Policy applies to <strong>Tuckfold: Paper Fold Puzzle</strong> on iOS (Apple App Store) and Android (Google Play). Tuckfold is a general-audience, offline-capable tactile origami logic puzzle game.</p>
+<h2>2. No Account Required &amp; Local Storage</h2>
+<p>No account registration, email address, phone number, or personal profile is required to play Tuckfold. Your completed levels, star ratings, Daily Fold streaks, daily hint counters, theme selection, audio levels, and haptic preferences are stored <strong>locally on your device only</strong>. We do not operate developer servers storing personal player profiles.</p>
+<h2>3. Advertising, Consent (ATT / UMP) &amp; Third-Party SDKs</h2>
+<p>To keep Tuckfold free to play, we use <strong>Google AdMob</strong> for occasional between-level interstitial ads and optional rewarded hint ads (after your 3 free daily hints), along with <strong>Google User Messaging Platform (UMP)</strong> for regional privacy consent (EEA, UK, Switzerland, and applicable US states).</p>
+<ul>
+<li>On iOS, access to the advertising identifier (IDFA) is strictly governed by Apple’s <strong>App Tracking Transparency (ATT)</strong> prompt. If you decline tracking, IDFA is not accessed.</li>
+<li>Google AdMob and UMP may process limited technical data required to deliver, cap, measure, prevent fraud on, and diagnose ads (such as approximate IP-derived region, device and OS metadata, advertising identifiers where permitted, ad interaction events, and diagnostics) under <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+<li>Where applicable, you can update or withdraw ad consent choices at any time inside the game via <strong>Settings → Ad Privacy Options</strong> or through your device privacy settings.</li>
+</ul>
+<h2>4. Offline Play</h2>
+<p>All 300 campaign sheets and Daily Fold puzzles work 100% offline. When your device is offline, no ad network requests are completed and gameplay continues without interruption.</p>
+<h2>5. Children's Privacy</h2>
+<p>Tuckfold is a general-audience puzzle game and is not directed to children under 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children. Parents or guardians with questions may contact <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+<h2>6. Data Retention, Deletion &amp; Privacy Rights (GDPR / KVKK / CCPA)</h2>
+<p>Because game progress is stored solely on your device, uninstalling Tuckfold (or clearing app storage) permanently deletes all local game data. There is no server-side player account to delete. For any inquiry under GDPR, KVKK, or CCPA, contact <a href="mailto:{CONTACT}?subject=Tuckfold%20Privacy">{CONTACT}</a> and we will respond within 30 days.</p>
+<h2>7. Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time. The current version and effective date are always published on this page.</p>'''
+
+
+def tuckfold_support_html(locale: str) -> str:
+    if locale == "tr":
+        return f'''<div class="notice"><p><strong>Tuckfold: Kağıt Katlama Oyunu</strong> ile ilgili teknik destek, geri bildirim veya gizlilik talepleri için <a href="mailto:{CONTACT}?subject=Tuckfold%20Destek">{CONTACT}</a> adresine yazabilirsiniz.</p></div>
+<h2>Sık Sorulan Sorular</h2>
+<ul>
+<li><strong>Katlama nasıl çalışır?</strong> Merkez karenin etrafındaki renkli kanatlara dokunarak veya kaydırarak menteşe çizgisinden katlayın. Her kanat gerçek kağıt gibi aynalanır; sonraki katmanlar öncekileri örterken kesim pencereler alttaki renkleri gösterir.</li>
+<li><strong>3 altın yıldız (★★★) nasıl kazanılır?</strong> Bir bölümü geri alma (Undo) veya ipucu kullanmadan ilk denemede hatasız çözdüğünüzde 3 altın yıldız kazanırsınız.</li>
+<li><strong>Günlük 3 ücretsiz ipucu ve Günlük Bulmaca nasıl çalışır?</strong> Her takvim gününde yerel gece yarısında yenilenen 3 ücretsiz akıllı ipucu hakkınız vardır. Günlük Bulmacayı tamamlayarak serinizi büyütebilir ve ek ipucu jetonu kazanabilirsiniz. 3 ücretsiz ipucu bittiğinde isterseniz kısa bir ödüllü reklam izleyerek ek ipucu alabilirsiniz.</li>
+<li><strong>İnternetsiz oynayabilir miyim?</strong> Evet! 300 bölüm ve Günlük Bulmaca %100 internetsiz çalışır.</li>
+<li><strong>Tema, ses ve titreşim ayarlarını nasıl değiştiririm?</strong> Üst çubuktaki Güneş / Ay / Gün Batımı düğmesiyle 3 görsel mod arasında tek dokunuşla geçiş yapabilir, Ayarlar ekranından Müzik, Ses Efektleri ve Titreşim (Haptic Feedback) ayarlarını düzenleyebilirsiniz.</li>
+<li><strong>Hata bildirirken ne paylaşmalıyım?</strong> Cihaz modeli, iOS/Android sürümü ve ilgili bölüm numarası yeterlidir; lütfen parola veya ödeme bilgisi göndermeyin.</li>
+</ul>'''
+    return f'''<div class="notice"><p>For technical support, feedback, or privacy inquiries regarding <strong>Tuckfold: Paper Fold Puzzle</strong>, email <a href="mailto:{CONTACT}?subject=Tuckfold%20Support">{CONTACT}</a>.</p></div>
+<h2>Frequently Asked Questions</h2>
+<ul>
+<li><strong>How do folds work?</strong> Tap or swipe any colorful flap toward the center square to fold it over its shared hinge crease. Each flap mirrors physically like real origami paper; later folds cover earlier colors while transparent windows reveal layers underneath.</li>
+<li><strong>How do I earn 3 Gold Stars (★★★)?</strong> Solve a sheet cleanly on your first try without using Undo or Smart Hints.</li>
+<li><strong>How do Daily Hints and Daily Fold work?</strong> You get 3 free Smart Hints every calendar day (auto-reset at local midnight). Completing the Daily Fold builds your streak and awards a bonus Hint Token. Once daily free hints are used, you can optionally watch a short rewarded ad for an extra hint.</li>
+<li><strong>Can I play Tuckfold offline?</strong> Yes! All 300 handcrafted sheets and Daily Fold puzzles work 100% offline.</li>
+<li><strong>How do I change themes, audio, or haptics?</strong> Tap the Sun / Moon / Sunset button in the top bar to switch between Light, Dark, and Sunset studio modes, or open Settings to adjust Music, Sound Effects, volume sliders, and Haptic Feedback.</li>
+<li><strong>What helps when reporting a bug?</strong> Include your device model, iOS/Android version, and the level number; never share passwords or payment details.</li>
+</ul>'''
+
+
 def app_info(locale: str, app: dict, kind: str) -> str:
     t = T[locale]
     privacy = kind == "privacy"
     title = f"{app['short_name']} — {t[kind]}"
-    if app["slug"] == "bi-durum-usta":
-        lead = ("Complete privacy policy for Bi Dürüm Usta! on iOS and Android." if locale == "en" else "iOS ve Android için Bi Dürüm Usta! resmî gizlilik politikası.") if privacy else ("Official help, FAQ and contact information for Bi Dürüm Usta!." if locale == "en" else "Bi Dürüm Usta! resmî destek, sık sorulan sorular ve iletişim bilgileri.")
-        main_html = bidurum_policy_html(locale, app) if privacy else bidurum_support_html(locale)
+    if app["slug"] in ("bi-durum-usta", "tuckfold"):
+        is_tf = app["slug"] == "tuckfold"
+        if is_tf:
+            lead = ("Complete privacy policy for Tuckfold on iOS and Android." if locale == "en" else "iOS ve Android için Tuckfold resmî gizlilik politikası.") if privacy else ("Official help, FAQ and contact information for Tuckfold." if locale == "en" else "Tuckfold resmî destek, sık sorulan sorular ve iletişim bilgileri.")
+            main_html = tuckfold_policy_html(locale, app) if privacy else tuckfold_support_html(locale)
+        else:
+            lead = ("Complete privacy policy for Bi Dürüm Usta! on iOS and Android." if locale == "en" else "iOS ve Android için Bi Dürüm Usta! resmî gizlilik politikası.") if privacy else ("Official help, FAQ and contact information for Bi Dürüm Usta!." if locale == "en" else "Bi Dürüm Usta! resmî destek, sık sorulan sorular ve iletişim bilgileri.")
+            main_html = bidurum_policy_html(locale, app) if privacy else bidurum_support_html(locale)
         other_kind = "support" if privacy else "privacy"
-        content = f'''<section class="section-tight container plain-content"><p class="breadcrumbs"><a href="{e(path(locale,kind+'/'))}">{e(t[kind])}</a> / <span>{e(app['short_name'])}</span></p>{main_html}<h2>{'Related links' if locale=='en' else 'İlgili bağlantılar'}</h2><ul><li><a href="{e(path(locale,f'{other_kind}/{app["slug"]}/'))}">{e(t[other_kind])}</a></li><li><a href="{e(path(locale,f'apps/{app["slug"]}/'))}">{e(app['short_name'])}</a></li><li><a href="{e(app['app_store'])}">{e(t['app_store'])}</a></li></ul></section>'''
+        store_li = f'<li><a href="{e(app["app_store"])}">{e(t["app_store"])}</a></li>' if app.get("app_store") else ""
+        content = f'''<section class="section-tight container plain-content"><p class="breadcrumbs"><a href="{e(path(locale,kind+'/'))}">{e(t[kind])}</a> / <span>{e(app['short_name'])}</span></p>{main_html}<h2>{'Related links' if locale=='en' else 'İlgili bağlantılar'}</h2><ul><li><a href="{e(path(locale,f'{other_kind}/{app["slug"]}/'))}">{e(t[other_kind])}</a></li><li><a href="{e(path(locale,f'apps/{app["slug"]}/'))}">{e(app['short_name'])}</a></li>{store_li}</ul></section>'''
         body = page_hero(locale, "Official policy" if privacy and locale == "en" else "Resmî politika" if privacy else "Support" if locale == "en" else "Destek", title, lead) + content
         return shell(locale, f"{locale}/{kind}/{app['slug']}/", title, lead, body)
     lead = t["privacy_note"] if privacy else t["support_note"]
@@ -378,7 +468,7 @@ def build() -> None:
         for suffix, markup in pages.items():
             write(f"{locale}/{suffix}", markup)
             routes.append(url(locale, suffix))
-    for suffix in ("apps/", "about/", "support/", "privacy/", "contact/", "apps/wallpair/", "apps/bi-durum-usta/", "privacy/wallpair/", "privacy/bi-durum-usta/", "support/wallpair/", "support/bi-durum-usta/"):
+    for suffix in ("apps/", "about/", "support/", "privacy/", "contact/", "apps/wallpair/", "apps/bi-durum-usta/", "apps/tuckfold/", "privacy/wallpair/", "privacy/bi-durum-usta/", "privacy/tuckfold/", "support/wallpair/", "support/bi-durum-usta/", "support/tuckfold/"):
         write(suffix, redirect(url("en", suffix), "Continue to STRAMINE"))
     write("404", shell("en", "404/", "Page not found", "The page you requested could not be found.", page_hero("en", "404", "A different path.", "This page could not be found. Explore the current apps or return to the studio home.") + f'<section class="section-tight container">{button("Back to STRAMINE",path("en"))}</section>'))
     (OUT / "404.html").write_text((OUT / "404/index.html").read_text(encoding="utf-8").replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1), encoding="utf-8")

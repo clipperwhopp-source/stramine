@@ -8,13 +8,16 @@ Production prefix: `https://clipperwhopp-source.github.io/stramine`
 | App directory | `/en/apps/` | `/tr/apps/` |
 | WallPair | `/en/apps/wallpair/` | `/tr/apps/wallpair/` |
 | Bi Dürüm Usta! | `/en/apps/bi-durum-usta/` | `/tr/apps/bi-durum-usta/` |
+| Tuckfold | `/en/apps/tuckfold/` | `/tr/apps/tuckfold/` |
 | Studio | `/en/about/` | `/tr/about/` |
 | Support hub | `/en/support/` | `/tr/support/` |
 | WallPair support | `/en/support/wallpair/` | `/tr/support/wallpair/` |
-| Game support | `/en/support/bi-durum-usta/` | `/tr/support/bi-durum-usta/` |
+| Bi Dürüm Usta! support | `/en/support/bi-durum-usta/` | `/tr/support/bi-durum-usta/` |
+| Tuckfold support | `/en/support/tuckfold/` | `/tr/support/tuckfold/` |
 | Privacy hub | `/en/privacy/` | `/tr/privacy/` |
 | WallPair policy directory | `/en/privacy/wallpair/` | `/tr/privacy/wallpair/` |
-| Game policy directory | `/en/privacy/bi-durum-usta/` | `/tr/privacy/bi-durum-usta/` |
+| Bi Dürüm Usta! privacy policy | `/en/privacy/bi-durum-usta/` | `/tr/privacy/bi-durum-usta/` |
+| Tuckfold privacy policy | `/en/privacy/tuckfold/` | `/tr/privacy/tuckfold/` |
 | Contact | `/en/contact/` | `/tr/contact/` |
 | WallPair account deletion | `/en/delete-account/wallpair/` | `/tr/delete-account/wallpair/` |
 

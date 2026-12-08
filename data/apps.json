@@ -74,5 +74,61 @@
         "features": ["Malzemeleri hazırla ve lavaşı kaydırarak dürüm sar.", "Dürüm, porsiyon ve içecekleri artan sipariş temposunda servis et.", "Dört şehirde 32 bölüm oyna; oyun içinde kazandığın parayla dükkânını süsle."]
       }
     }
+  },
+  {
+    "slug": "tuckfold",
+    "name": "Tuckfold: Paper Fold Puzzle",
+    "short_name": "Tuckfold",
+    "published": true,
+    "type": "VideoGame",
+    "category": "Origami logic and paper-folding puzzle game",
+    "store_seller": "Askin Gunduz",
+    "icon": "tuckfold-icon.webp",
+    "screenshots": {
+      "en": ["tuckfold-en-fold.webp", "tuckfold-en-hub.webp", "tuckfold-en-dark.webp", "tuckfold-en-victory.webp"],
+      "tr": ["tuckfold-tr-fold.webp", "tuckfold-tr-hub.webp", "tuckfold-tr-dark.webp", "tuckfold-tr-victory.webp"]
+    },
+    "app_store": null,
+    "google_play": null,
+    "privacy_original": {
+      "en": "https://clipperwhopp-source.github.io/stramine/en/privacy/tuckfold/",
+      "tr": "https://clipperwhopp-source.github.io/stramine/tr/privacy/tuckfold/"
+    },
+    "support_original": {
+      "en": "https://clipperwhopp-source.github.io/stramine/en/support/tuckfold/",
+      "tr": "https://clipperwhopp-source.github.io/stramine/tr/support/tuckfold/"
+    },
+    "policy_date": {"en": "8 December 2026", "tr": "8 Aralık 2026"},
+    "available": {"ios": false, "android": false},
+    "seo": {
+      "en": {"title": "Tuckfold — Paper Fold Logic Puzzle", "description": "Fold layered origami sheets in exact order to recreate 300 handcrafted mosaics. Daily Fold challenges, 3 studio themes, and 100% offline play."},
+      "tr": {"title": "Tuckfold — Kağıt Katlama Zeka Oyunu", "description": "Renkli origami kanatlarını doğru sırayla katlayarak 300 özgün deseni oluştur. Günlük Bulmaca, 3 sakin tema ve %100 internetsiz oyun."}
+    },
+    "genre": {
+      "en": "A calm tactile origami logic puzzle with true 3D hinge physics, 300 unique-solution sheets, and Daily Fold.",
+      "tr": "Gerçek 3B menteşe katlama fiziği, 300 tek çözümlü seviye ve Günlük Bulmaca sunan sakin bir origami zeka oyunu."
+    },
+    "copy": {
+      "en": {
+        "eyebrow": "Tactile origami logic puzzle",
+        "headline": "Fold paper. Find your calm.",
+        "summary": "Tap or swipe colorful origami flaps across their shared hinge creases to recreate 300 handcrafted mosaics — playable 100% offline.",
+        "features": [
+          "Fold flaps with true physical 3D mirroring: later layers cover earlier colors while windows reveal pigments underneath.",
+          "Master 300 unique-solution sheets across 10 chapters plus a fresh Daily Fold puzzle with streak rewards.",
+          "Switch between Light, Dark, and Sunset studio modes with silky paper audio, haptics, and 3 free daily hints."
+        ]
+      },
+      "tr": {
+        "eyebrow": "Dokunsal origami zeka oyunu",
+        "headline": "Kağıdı katla. Akışa kapıl.",
+        "summary": "Renkli origami kanatlarını doğru sırayla katlayarak 300 özgün deseni oluştur — hesap gerekmeden, %100 internetsiz oyna.",
+        "features": [
+          "Gerçek 3B menteşe aynalamasıyla katla: sonraki katmanlar öncekileri örterken kesim pencereler alttaki renkleri gösterir.",
+          "10 bölümde 300 tek çözümlü seviyede ustalaş; her gün yenilenen Günlük Bulmaca ile serini büyüt.",
+          "Aydınlık, Karanlık ve Gün Batımı modları, yumuşak kağıt sesleri, titreşim ve günde 3 ücretsiz akıllı ipucu."
+        ]
+      }
+    }
   }
 ]
