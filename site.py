@@ -272,7 +272,7 @@ def bidurum_policy_html(locale: str, app: dict) -> str:
 <h2>3. Reklamlar, Onay Yönetimi ve Üçüncü Taraf Hizmetler</h2>
 <p>Oyunu ücretsiz sunabilmek amacıyla isteğe bağlı ödüllü reklamlar ve sınırlı bölüm arası geçiş reklamları için <strong>Google AdMob</strong>, bölgesel gizlilik onayı (GDPR / AEA, Birleşik Krallık, İsviçre ve ilgili ABD eyaletleri) için <strong>Google User Messaging Platform (UMP)</strong> kullanılır.</p>
 <ul>
-<li>Yalnızca <strong>kişiselleştirilmemiş reklamlar</strong> ve <strong>Genel Kitle (G)</strong> içerik derecelendirmesi talep edilir; reklam amacıyla uygulamalar arası izleme (ATT) yapılmaz.</li>
+<li>Yalnızca <strong>sınırlı / kişiselleştirilmemiş reklamlar</strong> (NPA, PPT devre dışı, yayıncı birinci taraf kimliği kapalı) ve <strong>Genel Kitle (G)</strong> içerik derecelendirmesi talep edilir; iOS'ta uygulamalar arası izleme (ATT / IDFA) istenmez ve Android paketinde <code>AD_ID</code> reklam kimliği izni kaldırılmıştır.</li>
 <li>Google AdMob ve UMP; reklam sunumu, sıklık sınırı, ölçümleme, dolandırıcılık önleme ve hata tanılama için sınırlı teknik verileri (yaklaşık bölge/IP, cihaz ve işletim sistemi bilgisi, reklam etkileşim ve tanılama verileri) kendi gizlilik politikasına tabi olarak işleyebilir: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</li>
 <li>Uygulanabilir bölgelerde reklam gizlilik tercihlerinizi dilediğiniz zaman oyun içindeki <strong>Ayarlar → Gizlilik → Reklam Gizlilik Seçenekleri</strong> menüsünden güncelleyebilirsiniz.</li>
 </ul>
@@ -292,7 +292,7 @@ def bidurum_policy_html(locale: str, app: dict) -> str:
 <h2>3. Advertising, Consent &amp; Third-Party SDKs</h2>
 <p>To keep the game free to play, we use <strong>Google AdMob</strong> for optional rewarded ads and limited between-level interstitial ads, and <strong>Google User Messaging Platform (UMP)</strong> for regional privacy consent (EEA, UK, Switzerland, and applicable US states).</p>
 <ul>
-<li>Only <strong>non-personalized ads</strong> with a <strong>General Audience (G)</strong> maximum ad content rating are requested; the game does not request cross-app tracking (ATT).</li>
+<li>Only <strong>limited / non-personalized ads</strong> (NPA, publisher personalization disabled, publisher first-party ID off) with a <strong>General Audience (G)</strong> maximum ad content rating are requested; the game does not request iOS App Tracking Transparency (ATT / IDFA), and the Android <code>AD_ID</code> permission is removed from the app manifest.</li>
 <li>Google AdMob and UMP may process limited technical data required to deliver, cap, measure, prevent fraud on, and diagnose ads (such as IP address for coarse region/consent, device and OS information, ad interaction events, and diagnostics) under <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
 <li>Where applicable, you can review or update your ad consent choices at any time inside the game via <strong>Settings → Privacy → Ad Privacy Options</strong>.</li>
 </ul>
